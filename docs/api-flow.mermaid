@@ -1,0 +1,32 @@
+---
+title: API Request Flow — Create / Update Recipe
+---
+sequenceDiagram
+    participant Client as React SPA
+    participant Controller as RecipeController
+    participant Service as RecipeServiceImpl
+    participant IngRepo as IngredientRepository
+    participant RecipeRepo as RecipeRepository
+    participant DB as PostgreSQL
+
+    Client->>Controller: POST /api/recipes {RecipeRequest}
+    Controller->>Controller: Bean Validation (@Valid)
+    Controller->>Service: create(request)
+    Service->>Service: recipeMapper.toEntity(request)
+    loop for each ingredient in request
+        Service->>IngRepo: findByNameIgnoreCase(name)
+        alt ingredient exists
+            IngRepo-->>Service: Ingredient entity
+        else ingredient is new
+            Service->>IngRepo: save(new Ingredient)
+            IngRepo-->>Service: persisted Ingredient
+        end
+        Service->>Service: build RecipeIngredient (recipe + ingredient + qty + unit)
+    end
+    Service->>RecipeRepo: save(recipe)
+    RecipeRepo->>DB: INSERT recipes, recipe_ingredients, recipe_dietary_tags
+    DB-->>RecipeRepo: saved entities
+    RecipeRepo-->>Service: Recipe entity
+    Service->>Service: recipeMapper.toResponse(recipe)
+    Service-->>Controller: RecipeResponse DTO
+    Controller-->>Client: 201 Created + RecipeResponse JSON

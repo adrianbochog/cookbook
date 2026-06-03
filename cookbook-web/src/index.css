@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+/* ── Fluid typography ────────────────────────────────────────────────────────
+   Fluid scale using clamp() so text scales smoothly between viewport widths
+   without breakpoints. Enforces massive contrast between title and body copy
+   per the premium-frontend-ui skill. */
+
+:root {
+  --text-title: clamp(1.5rem, 4vw, 2.5rem);
+  --text-page:  clamp(1.25rem, 3vw, 1.75rem);
+  --text-body:  1rem;             /* crisp 16px minimum */
+  --text-small: 0.875rem;
+}
+
+/* ── Smooth scrolling ────────────────────────────────────────────────────────
+   Uses scroll-behavior for page navigation without a JS scroll library,
+   keeping the bundle lean for an app (vs. marketing site) context. */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ── Reduced-motion guard ────────────────────────────────────────────────────
+   Framer Motion's useReducedMotion hook handles JS animations, but this
+   CSS rule covers transitions/animations that aren't controlled by Framer. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Shimmer animation for skeleton loading ──────────────────────────────────
+   Only animates background-position (no layout thrash). Wrapped in
+   prefers-reduced-motion so users who opt out see a static placeholder. */
+@keyframes shimmer {
+  0%   { background-position: -600px 0; }
+  100% { background-position:  600px 0; }
+}
+
+.animate-shimmer {
+  background: linear-gradient(90deg, #f3f1ee 25%, #e8e5e0 50%, #f3f1ee 75%);
+  background-size: 1200px 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-shimmer {
+    animation: shimmer 1.4s infinite linear;
+  }
+}

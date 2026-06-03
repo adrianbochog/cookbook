@@ -1,0 +1,43 @@
+---
+title: Frontend Component Tree
+---
+graph TD
+    App["App\n(QueryClientProvider + BrowserRouter)"]
+    Navbar["Navbar"]
+    AnimatedRoutes["AnimatedRoutes\n(AnimatePresence)"]
+
+    App --> Navbar
+    App --> AnimatedRoutes
+
+    AnimatedRoutes --> RecipeListPage
+    AnimatedRoutes --> RecipeDetailPage
+    AnimatedRoutes --> RecipeFormPage
+
+    subgraph RecipeListPage["RecipeListPage"]
+        SearchFilters["SearchFilters\n(builds RSQL filter)"]
+        RecipeCard["RecipeCard ×N"]
+        RecipeCardSkeleton["RecipeCardSkeleton\n(loading state)"]
+        Pagination["Pagination"]
+    end
+
+    subgraph RecipeDetailPage["RecipeDetailPage"]
+        DetailView["Recipe detail\n(title, ingredients, tags, instructions)"]
+        EditLink["Edit button → /recipes/:id/edit"]
+        DeleteBtn["Delete button → useDeleteRecipe"]
+    end
+
+    subgraph RecipeFormPage["RecipeFormPage\n(create + edit)"]
+        FormFields["Form fields\n(title, description, servings, …)"]
+        IngredientList["Dynamic ingredient list"]
+        TagSelector["DietaryTag checkboxes"]
+    end
+
+    RecipeListPage -- "useRecipes(filter, page)" --> useRecipes["useRecipes hook\n(React Query)"]
+    RecipeDetailPage -- "useRecipe(id)" --> useRecipe["useRecipe hook"]
+    RecipeDetailPage -- "useDeleteRecipe()" --> useDeleteRecipe["useDeleteRecipe hook"]
+    RecipeFormPage -- "useCreateRecipe()\nuseUpdateRecipe()" --> useMutations["useCreateRecipe\nuseUpdateRecipe hooks"]
+
+    useRecipes -- "searchRecipes()" --> API["cookbookApi.ts\n(fetch wrapper)"]
+    useRecipe -- "getRecipe()" --> API
+    useDeleteRecipe -- "deleteRecipe()" --> API
+    useMutations -- "createRecipe()\nupdateRecipe()" --> API

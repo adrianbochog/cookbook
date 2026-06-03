@@ -1,0 +1,35 @@
+---
+title: Database Entity-Relationship Diagram
+---
+erDiagram
+    recipes {
+        UUID id PK
+        VARCHAR title
+        TEXT description
+        INT servings
+        TEXT instructions
+        TIMESTAMPTZ created_at
+        TIMESTAMPTZ updated_at
+    }
+
+    ingredients {
+        UUID id PK
+        VARCHAR name "UNIQUE"
+    }
+
+    recipe_ingredients {
+        UUID id PK
+        UUID recipe_id FK
+        UUID ingredient_id FK
+        VARCHAR quantity
+        VARCHAR unit
+    }
+
+    recipe_dietary_tags {
+        UUID recipe_id FK
+        VARCHAR tag "e.g. VEGAN, HALAL"
+    }
+
+    recipes ||--o{ recipe_ingredients : "has"
+    ingredients ||--o{ recipe_ingredients : "used in"
+    recipes ||--o{ recipe_dietary_tags : "tagged with"

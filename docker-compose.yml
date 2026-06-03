@@ -1,0 +1,41 @@
+services:
+  db:
+    image: postgres:14.17
+    container_name: cookbook-db
+    environment:
+      POSTGRES_DB: recime
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - cookbook_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d recime"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  api:
+    build: ./cookbook-api
+    container_name: cookbook-api
+    ports:
+      - "8080:8080"
+    environment:
+      DB_USERNAME: postgres
+      DB_PASSWORD: postgres
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/recime
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./cookbook-web
+    container_name: cookbook-web
+    ports:
+      - "3000:80"
+    depends_on:
+      - api
+
+volumes:
+  cookbook_data:

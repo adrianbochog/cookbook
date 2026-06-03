@@ -1,0 +1,58 @@
+# ── Java / Maven ──────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# ── Spring Boot ───────────────────────────────────────────
+*.log
+logs/
+spring-shell.log
+
+# ── Node / React / Vite ───────────────────────────────────
+node_modules/
+dist/
+.vite/
+*.local
+
+# ── Environment ───────────────────────────────────────────
+.env
+.env.*
+!.env.example
+
+# ── IntelliJ IDEA ─────────────────────────────────────────
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+
+# ── VS Code ───────────────────────────────────────────────
+.vscode/
+!.vscode/extensions.json
+
+# ── Eclipse ───────────────────────────────────────────────
+.classpath
+.project
+.settings/
+.factorypath
+
+# ── macOS ─────────────────────────────────────────────────
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# ── Windows ───────────────────────────────────────────────
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# ── Docker ────────────────────────────────────────────────
+.docker/
+
+# ── Claude ────────────────────────────────────────────────
+.claude/

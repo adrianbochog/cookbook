@@ -1,0 +1,26 @@
+---
+title: System Architecture
+---
+graph TB
+    Browser["Browser\n(React SPA)"]
+
+    subgraph Docker["Docker Compose Network"]
+        Web["cookbook-web\nnginx :80\n(host: 3000)"]
+        API["cookbook-api\nSpring Boot :8080"]
+        DB[("cookbook-db\nPostgreSQL 14\n:5432")]
+    end
+
+    Browser -- "HTTP :3000" --> Web
+    Web -- "proxy /api → http://api:8080" --> API
+    API -- "JDBC / JPA" --> DB
+
+    subgraph LocalDev["Local Dev (no Docker)"]
+        DevBrowser["Browser"]
+        ViteDev["Vite dev server :3000\n(proxy /api → localhost:8080)"]
+        SpringBoot["Spring Boot :8080"]
+        LocalDB[("PostgreSQL :5432")]
+    end
+
+    DevBrowser -- "HTTP :3000" --> ViteDev
+    ViteDev -- "proxy /api" --> SpringBoot
+    SpringBoot -- "JDBC" --> LocalDB

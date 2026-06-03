@@ -153,6 +153,20 @@ The Nginx config proxies `/api` to `http://api:8080` (Docker service name). In l
 
 ---
 
-## Diagrams
+## Documentation
 
-See [`docs/`](./docs/) for Mermaid architecture, ERD, and API flow diagrams.
+| Document | Description |
+|---|---|
+| [API Guide](./docs/API_GUIDE.md) | Complete REST API reference — all endpoints, request/response shapes, RSQL search, pagination, error codes, and `curl` examples |
+| [Assumptions](./ASSUMPTIONS.md) | Design decisions and trade-offs — domain model, ingredient catalog, search strategy, DTO layer, and macro extensibility |
+| [Frontend README](./cookbook-web/README.md) | Frontend-specific setup, project structure, routing table, and proxy configuration |
+
+### Architecture diagrams
+
+| Diagram | Description |
+|---|---|
+| [System architecture](./docs/architecture.mermaid) | Docker Compose network topology and local dev setup |
+| [Database ERD](./docs/erd.mermaid) | Entity-relationship diagram (recipes, ingredients, join tables) |
+| [API request flow](./docs/api-flow.mermaid) | Sequence diagram for create/update — ingredient resolution and persistence |
+| [Search flow](./docs/search-flow.mermaid) | Sequence diagram for RSQL search from UI filter to DB query |
+| [Frontend components](./docs/frontend-components.mermaid) | Component tree with hooks and API layer |
